@@ -17,6 +17,13 @@ interface User {
 
 // Write the generic interface ApiResponse<T> here.
 
+interface ApiResponse <T>{
+  data: T;
+  status: number;
+  message?: string;
+
+}
+
 const userResponse: ApiResponse<User> = { data: { id: 1, name: "Ana" }, status: 200 };
 const listResponse: ApiResponse<string[]> = { data: ["a", "b"], status: 200 };
 const errorResponse: ApiResponse<null> = { data: null, status: 404, message: "Not found" };

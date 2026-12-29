@@ -19,6 +19,9 @@ interface Post {
 async function getPost(id: number): Promise<Post> {
   const response = await fetch(`${API}/posts/${id}`);
   // 1. If response.ok is false, throw new Error("HTTP " + response.status)
+  if (!response.ok){
+    throw new Error("HTTP " + response.status);
+  }
   return response.json();
 }
 
@@ -28,7 +31,9 @@ async function show(id: number): Promise<void> {
     console.log("Post " + post.id);
   } catch (error) {
     // 2. error is unknown. Print error.message only if error is an Error.
-    console.log(error.message);
+    if (error instanceof Error){ //this checks if an error is an error
+      console.log(error.message);
+    }
   }
 }
 

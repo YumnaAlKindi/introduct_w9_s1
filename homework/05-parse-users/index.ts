@@ -14,6 +14,19 @@
 // Write the function isUser(value: unknown): value is User
 // Then write parseUsers(text: string): User[]
 
+function isUser(value: unknown ): value is User{
+  return(
+    typeof value === "object" && value !== null && "name" in value &&
+    typeof value.name === "string" && "age" in value && typeof value.age === "number"
+  )
+}
+
+function parseUsers(text:string): User[]{
+  const data: unknown = JSON.parse(text);
+  if(!Array.isArray(data)){return []}
+  return data.filter(isUser)
+}
+
 interface User {
   name: string;
   age: number;
